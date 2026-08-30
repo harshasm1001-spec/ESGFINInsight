@@ -1,0 +1,254 @@
+.register-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #022c22,
+        #065f46,
+        #064e3b
+    );
+
+    padding: 30px;
+
+    font-family:
+    "Inter",
+    Arial,
+    sans-serif;
+
+}
+
+
+
+.register-card {
+
+
+    width: 430px;
+
+    background: rgba(255,255,255,0.96);
+
+    padding: 45px;
+
+    border-radius: 28px;
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,0.25);
+
+}
+
+
+
+.register-header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.register-header h1 {
+
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    color: #064e3b;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.register-header p {
+
+
+    color: #64748b;
+
+    font-size: 15px;
+
+}
+
+
+
+
+
+
+.register-card input,
+.register-card select {
+
+
+    width: 100%;
+
+    padding: 15px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+
+    border:
+
+    1px solid #d1d5db;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.3s;
+
+    box-sizing: border-box;
+
+}
+
+
+
+
+.register-card input:focus,
+.register-card select:focus {
+
+
+    border-color: #d4af37;
+
+    box-shadow:
+
+    0 0 0 3px rgba(212,175,55,0.15);
+
+}
+
+
+
+
+
+.register-card button {
+
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #d4af37,
+        #f5d76e
+    );
+
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+
+}
+
+
+
+.register-card button:hover {
+
+
+    transform: translateY(-2px);
+
+    box-shadow:
+
+    0 10px 25px rgba(212,175,55,0.35);
+
+
+}
+
+
+
+
+.success {
+
+
+    margin-top:18px;
+
+    text-align:center;
+
+    color:#059669;
+
+    font-weight:600;
+
+}
+
+
+
+
+.error {
+
+
+    margin-top:18px;
+
+    text-align:center;
+
+    color:#dc2626;
+
+    font-weight:600;
+
+
+}
+
+
+
+
+.account-text {
+
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#64748b;
+
+
+}
+
+
+
+
+.account-text span {
+
+
+    margin-left:6px;
+
+    color:#065f46;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+
+}
+
+
+
+.account-text span:hover {
+
+
+    text-decoration:underline;
+
+
+}

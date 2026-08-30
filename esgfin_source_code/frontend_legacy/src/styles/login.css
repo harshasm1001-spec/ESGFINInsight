@@ -1,0 +1,398 @@
+.login-page {
+
+
+    min-height:100vh;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    background:
+
+
+    linear-gradient(
+        135deg,
+        #022c22,
+        #064e3b,
+        #0f172a
+    );
+
+
+    padding:30px;
+
+
+    font-family:
+
+    "Inter",
+    Arial,
+    sans-serif;
+
+
+}
+
+
+
+
+
+.login-card {
+
+
+    width:420px;
+
+
+    background:
+
+    rgba(255,255,255,0.96);
+
+
+    padding:45px;
+
+
+    border-radius:28px;
+
+
+    box-shadow:
+
+
+    0 25px 70px rgba(0,0,0,0.35);
+
+
+    animation:
+
+    fadeIn 0.5s ease;
+
+
+}
+
+
+
+
+
+
+
+.login-header {
+
+
+    text-align:center;
+
+
+    margin-bottom:35px;
+
+
+}
+
+
+
+
+
+
+.login-header h1 {
+
+
+    font-size:36px;
+
+
+    font-weight:750;
+
+
+    color:#064e3b;
+
+
+    margin-bottom:10px;
+
+
+}
+
+
+
+
+
+
+.login-header p {
+
+
+    color:#64748b;
+
+
+    font-size:15px;
+
+
+    line-height:1.5;
+
+
+}
+
+
+
+
+
+
+
+.login-card input {
+
+
+    width:100%;
+
+
+    padding:16px;
+
+
+    margin-bottom:18px;
+
+
+    border-radius:12px;
+
+
+    border:
+
+
+    1px solid #d1d5db;
+
+
+    font-size:15px;
+
+
+    outline:none;
+
+
+    box-sizing:border-box;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+
+
+
+
+.login-card input:focus {
+
+
+    border-color:#d4af37;
+
+
+    box-shadow:
+
+
+    0 0 0 3px rgba(212,175,55,0.18);
+
+
+}
+
+
+
+
+
+
+
+.login-card button {
+
+
+    width:100%;
+
+
+    padding:16px;
+
+
+    border:none;
+
+
+    border-radius:30px;
+
+
+    background:
+
+
+    linear-gradient(
+
+        135deg,
+
+        #d4af37,
+
+        #f5d76e
+
+    );
+
+
+    color:white;
+
+
+    font-size:17px;
+
+
+    font-weight:700;
+
+
+    cursor:pointer;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+
+
+
+.login-card button:hover {
+
+
+    transform:translateY(-2px);
+
+
+    box-shadow:
+
+
+    0 12px 30px rgba(212,175,55,0.35);
+
+
+}
+
+
+
+
+
+
+
+.login-card button:disabled {
+
+
+    opacity:0.7;
+
+
+    cursor:not-allowed;
+
+
+}
+
+
+
+
+
+
+
+
+.error {
+
+
+    margin-top:18px;
+
+
+    text-align:center;
+
+
+    color:#dc2626;
+
+
+    font-weight:600;
+
+
+}
+
+
+
+
+
+
+
+.account-text {
+
+
+    margin-top:28px;
+
+
+    text-align:center;
+
+
+    color:#64748b;
+
+
+    font-size:15px;
+
+
+}
+
+
+
+
+
+
+
+.account-text span {
+
+
+    margin-left:6px;
+
+
+    color:#065f46;
+
+
+    font-weight:700;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+
+
+.account-text span:hover {
+
+
+    text-decoration:underline;
+
+
+}
+
+
+
+
+
+
+
+
+@keyframes fadeIn {
+
+
+    from {
+
+
+        opacity:0;
+
+
+        transform:translateY(20px);
+
+
+    }
+
+
+    to {
+
+
+        opacity:1;
+
+
+        transform:translateY(0);
+
+
+    }
+
+
+}

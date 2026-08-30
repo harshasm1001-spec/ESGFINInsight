@@ -1,0 +1,318 @@
+/* ==========================================
+   ESGFIN INSIGHT
+   Professional Sidebar Design
+========================================== */
+
+
+.sidebar {
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:#043b30;
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:25px 20px;
+
+    box-sizing:border-box;
+
+    z-index:1000;
+
+}
+
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+
+.sidebar h2 {
+
+    text-align:center;
+
+    font-size:30px;
+
+    line-height:1.1;
+
+    margin:0 0 35px 0;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+
+
+.sidebar h2 span {
+
+
+    font-size:17px;
+
+    font-weight:500;
+
+
+}
+
+
+
+
+/* ==========================================
+   ROLE BOX
+========================================== */
+
+
+.role-box {
+
+
+    background:
+
+    rgba(255,255,255,0.12);
+
+
+    padding:15px 18px;
+
+    border-radius:15px;
+
+
+    margin-bottom:30px;
+
+
+    font-size:14px;
+
+
+    color:#d0d5dd;
+
+
+}
+
+
+
+.role-box b {
+
+
+    display:block;
+
+    color:white;
+
+    font-size:18px;
+
+    margin-top:5px;
+
+
+}
+
+
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+
+.sidebar nav {
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+}
+
+
+
+
+.sidebar nav a {
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    padding:13px 15px;
+
+
+    color:white;
+
+
+    text-decoration:none;
+
+
+    border-radius:12px;
+
+
+    font-size:15px;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+
+.sidebar nav a:hover {
+
+
+    background:
+
+    rgba(255,255,255,0.12);
+
+
+}
+
+
+
+
+
+.sidebar nav a.active {
+
+
+    background:#d9b53c;
+
+
+    color:white;
+
+
+    font-weight:600;
+
+
+}
+
+
+
+
+
+/* ==========================================
+   LOGOUT BUTTON
+========================================== */
+
+
+.logout {
+
+
+    margin-top:auto;
+
+
+    width:100%;
+
+
+    padding:13px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    background:#e63946;
+
+
+    color:white;
+
+
+    font-weight:600;
+
+
+    cursor:pointer;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+.logout:hover {
+
+
+    background:#c92f3c;
+
+
+}
+
+
+
+
+/* ==========================================
+   SCROLL SUPPORT
+========================================== */
+
+
+.sidebar nav {
+
+
+    overflow-y:auto;
+
+
+}
+
+
+
+.sidebar nav::-webkit-scrollbar {
+
+
+    width:4px;
+
+
+}
+
+
+.sidebar nav::-webkit-scrollbar-thumb {
+
+
+    background:
+
+    rgba(255,255,255,0.3);
+
+
+    border-radius:10px;
+
+
+}
+
+
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+
+@media(max-width:900px){
+
+
+.sidebar {
+
+
+    width:220px;
+
+
+}
+
+
+
+}
