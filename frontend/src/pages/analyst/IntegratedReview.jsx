@@ -75,28 +75,28 @@ export default function IntegratedReview() {
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 text-center shadow-sm transition-colors">
               <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">🌱</div>
               <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-1">ESG Score</h3>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white mb-1">72.98</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-white mb-1">{assessment.esg_score !== undefined ? assessment.esg_score.toFixed(2) : "N/A"}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">ESG Readiness</p>
             </div>
             
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 text-center shadow-sm transition-colors">
               <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">💰</div>
               <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-1">Financial Score</h3>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white mb-1">100.00</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-white mb-1">{assessment.financial_score !== undefined ? assessment.financial_score.toFixed(2) : "N/A"}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">Financial Compliance</p>
             </div>
             
             <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20 border border-emerald-200 dark:border-emerald-800/50 rounded-xl p-6 text-center shadow-sm relative overflow-hidden transition-colors">
               <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 dark:opacity-20">⭐</div>
               <h3 className="font-bold text-emerald-900 dark:text-emerald-100 mb-1">Integrated ESGFIN Score</h3>
-              <p className="text-4xl font-bold text-emerald-700 dark:text-emerald-400 mb-1">{assessment.total_score.toFixed(2)}</p>
+              <p className="text-4xl font-bold text-emerald-700 dark:text-emerald-400 mb-1">{assessment.total_score !== undefined ? assessment.total_score.toFixed(2) : "N/A"}</p>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Final Assessment</p>
             </div>
           </div>
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 shadow-sm transition-colors">
             <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-4">Performance Category</h3>
-            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">Very Good</p>
+            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{assessment.performance_category || "N/A"}</p>
           </div>
         </div>
       )}

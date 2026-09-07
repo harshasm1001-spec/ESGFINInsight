@@ -70,7 +70,9 @@ export default function FinancialReview() {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 mb-8 shadow-sm flex items-center justify-between transition-colors">
             <div>
               <h3 className="text-lg font-bold text-slate-700 dark:text-slate-300 mb-2">Financial Compliance Score</h3>
-              <p className="text-5xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">{assessment.total_score.toFixed(2)}</p>
+              <p className="text-5xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+                {typeof assessment.total_score === 'number' ? assessment.total_score.toFixed(2) : assessment.total_score}
+              </p>
               <p className="text-sm text-slate-500 dark:text-slate-400">Overall financial performance</p>
             </div>
             <div className="w-24 h-24 bg-emerald-50 dark:bg-emerald-900/30 rounded-full flex items-center justify-center transition-colors">
@@ -86,22 +88,19 @@ export default function FinancialReview() {
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                   <th className="px-6 py-3 font-medium">Ratio</th>
-                  <th className="px-6 py-3 font-medium text-right">Score</th>
+                  <th className="px-6 py-3 font-medium text-right">Raw Value</th>
+                  <th className="px-6 py-3 font-medium text-right">Normalized Score (0-100)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
-                {[
-                  "Current Ratio", 
-                  "Cash Ratio", 
-                  "Net Profit Margin", 
-                  "Return on Assets (ROA)", 
-                  "Debt to Equity Ratio", 
-                  "Asset Turnover Ratio"
-                ].map((ratio, i) => (
+                {assessment.ratios && assessment.ratios.map((ratio, i) => (
                   <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                    <td className="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">{ratio}</td>
+                    <td className="px-6 py-4 font-medium text-slate-700 dark:text-slate-300">{ratio.name}</td>
+                    <td className="px-6 py-4 text-right font-medium text-slate-600 dark:text-slate-400">
+                      {typeof ratio.value === 'number' ? ratio.value.toFixed(2) : ratio.value}
+                    </td>
                     <td className="px-6 py-4 text-right font-bold text-slate-900 dark:text-white">
-                      {assessment.total_score.toFixed(2)}
+                      {typeof ratio.score === 'number' ? ratio.score.toFixed(2) : ratio.score}
                     </td>
                   </tr>
                 ))}

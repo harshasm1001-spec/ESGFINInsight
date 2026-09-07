@@ -43,7 +43,9 @@ async def upload_document(
     ).first()
     
     if existing_doc:
-        raise HTTPException(status_code=400, detail="Document already exists for this company")
+        # If it already exists, delete the old record so we can re-upload and re-process it
+        db.delete(existing_doc)
+        db.commit()
         
     # Save file securely
     extension = os.path.splitext(file.filename)[1]
@@ -70,9 +72,11 @@ async def upload_document(
     db.commit()
     db.refresh(doc)
     
-    # TODO: Trigger Celery Task here
+    # Since we are running locally without a Celery worker setup,
+    # we will run the processing synchronously so you get instant results.
     from app.services.processing_service import process_document_task
-    process_document_task.delay(doc.id)
+    # Call directly instead of .delay()
+    process_document_task(doc.id)
     
     return doc
 

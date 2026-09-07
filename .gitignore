@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.so
+.env
+.venv
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.env.local
+.npm
+
+# Uploads (user data - don't commit)
+backend/uploads/*.pdf
+backend/uploads/*.xlsx
+backend/uploads/*.xls
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Zips (large binary files)
+*.zip
+
+# Logs
+*.log

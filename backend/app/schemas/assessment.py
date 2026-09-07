@@ -28,12 +28,29 @@ class FinancialRatioCreate(BaseModel):
     ratio_id: int
     value: float
 
-class FinancialAssessmentResponse(AssessmentResponse):
-    liquidity_score: float
-    solvency_score: float
-    profitability_score: float
+from typing import Optional, List, Union
+
+class RatioResponse(BaseModel):
+    name: str
+    value: float
+    score: Union[float, str]
+
+class FinancialAssessmentResponse(BaseModel):
+    id: int
+    company_id: int
+    financial_year: str
+    total_score: Union[float, str]
+    status: str
+    created_at: datetime
+    ratios: List[RatioResponse]
+    
+    class Config:
+        from_attributes = True
 
 class IntegratedAssessmentResponse(AssessmentResponse):
     esg_score_id: int
     financial_score_id: int
+    esg_score: float
+    financial_score: float
+    performance_category: str
     recommendation_summary: Optional[str]

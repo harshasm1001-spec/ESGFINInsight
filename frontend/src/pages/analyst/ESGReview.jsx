@@ -21,14 +21,22 @@ export default function ESGReview() {
     fetchCompanies();
   }, []);
 
+  const [errorMsg, setErrorMsg] = useState('');
+
   const handleGenerateScore = async () => {
     if (!selectedCompany) return;
     setLoading(true);
+    setErrorMsg('');
     try {
       // Simulate generating score for latest financial year
       const res = await api.post(`/assessments/esg/${selectedCompany}/2023-2024`);
       setAssessment(res.data);
     } catch (err) {
+      if (err.response && err.response.status === 404) {
+        setErrorMsg('No ESG Assessment found for this company. Please upload a BRSR report in the "Upload Documents" tab first.');
+      } else {
+        setErrorMsg('Failed to fetch ESG score. Please try again.');
+      }
       console.error(err);
     } finally {
       setLoading(false);
@@ -66,6 +74,11 @@ export default function ESGReview() {
             {loading ? 'Generating...' : 'View ESG Score'}
           </button>
         </div>
+        {errorMsg && (
+          <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-md text-sm">
+            {errorMsg}
+          </div>
+        )}
       </div>
 
       {assessment && (

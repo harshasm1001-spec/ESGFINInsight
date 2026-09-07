@@ -25,7 +25,15 @@ def process_document_task(self, document_id: int):
         
         extracted_content = ""
         if doc.mime_type == "application/pdf":
-            extracted_content = extract_text_from_pdf(file_path)
+            # If it's a BSR Report, process it specifically for ESG scoring
+            if "BSR" in doc.document_type.upper() or "BRSR" in doc.document_type.upper() or "ESG" in doc.document_type.upper():
+                from app.services.brsr_processor import BRSRProcessor
+                processor = BRSRProcessor(db)
+                success = processor.process_document(doc.id, file_path)
+                if not success:
+                    raise Exception("Failed to process BRSR document")
+            else:
+                extracted_content = extract_text_from_pdf(file_path)
         elif doc.mime_type in ["application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]:
             excel_data = extract_data_from_excel(file_path)
             extracted_content = str(excel_data) # Simplified for prototype
